@@ -5,7 +5,7 @@
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/)
 [![numpy](https://img.shields.io/badge/numpy-1.26.4-013243)](https://numpy.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-17%20passing-brightgreen)](#testing)
+[![Tests](https://img.shields.io/badge/tests-21%20passing-brightgreen)](#testing)
 [![No API keys](https://img.shields.io/badge/API%20keys-none%20needed-success)](#)
 
 **RecomMind** is a movie recommender built the hard way: every algorithm is
@@ -30,7 +30,7 @@ no black boxes, no API keys, fully offline.
 - **Evaluation from scratch** — RMSE and MAE on a seeded 80/20 holdout
   split, with a results table comparing all three methods
 - **CLI** — `recommend`, `evaluate`, `demo` commands
-- **Real test suite** — 17 pytest tests covering similarity math,
+- **Real test suite** — 21 pytest tests covering similarity math,
   recommendation invariants, metric correctness, and seed determinism
 
 ## Screenshots
@@ -115,7 +115,7 @@ recommind/
 │   ├── ratings.csv      # bundled demo ratings (user_id, item_id, rating)
 │   └── items.csv        # bundled demo catalog (item_id, title, genre)
 ├── tests/
-│   └── test_recommind.py# 17 pytest tests
+│   └── test_recommind.py# 21 pytest tests
 ├── scripts/
 │   ├── make_charts.py        # regenerates assets/rmse_chart.png
 │   └── make_cli_screenshot.py# regenerates assets/cli_demo.png

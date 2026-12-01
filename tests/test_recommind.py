@@ -78,6 +78,20 @@ def test_mae_known_value():
     assert mae([3.0, 4.0], [4.0, 6.0]) == pytest.approx(1.5)
 
 
+def test_rmse_mae_reject_empty_inputs():
+    with pytest.raises(ValueError, match="at least one sample"):
+        rmse([], [])
+    with pytest.raises(ValueError, match="at least one sample"):
+        mae([], [])
+
+
+def test_rmse_mae_reject_mismatched_shapes():
+    with pytest.raises(ValueError, match="same shape"):
+        rmse([1.0, 2.0], [1.0])
+    with pytest.raises(ValueError, match="same shape"):
+        mae([1.0], [1.0, 2.0])
+
+
 # ---------------------------------------------------------------- models
 @pytest.fixture()
 def small_data():

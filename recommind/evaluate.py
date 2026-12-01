@@ -5,17 +5,35 @@ from __future__ import annotations
 import numpy as np
 
 
-def rmse(y_true, y_pred) -> float:
-    """Root mean squared error: sqrt(mean((true - pred)^2))."""
+def _paired_arrays(y_true, y_pred, metric: str):
+    """Convert inputs to float arrays and validate they can be paired."""
     y_true = np.asarray(y_true, dtype=float)
     y_pred = np.asarray(y_pred, dtype=float)
+    if y_true.shape != y_pred.shape:
+        raise ValueError(
+            f"{metric} requires y_true and y_pred with the same shape, "
+            f"got {y_true.shape} and {y_pred.shape}"
+        )
+    if y_true.size == 0:
+        raise ValueError(f"{metric} requires at least one sample")
+    return y_true, y_pred
+
+
+def rmse(y_true, y_pred) -> float:
+    """Root mean squared error: sqrt(mean((true - pred)^2)).
+
+    Raises ValueError if the inputs have different shapes or are empty.
+    """
+    y_true, y_pred = _paired_arrays(y_true, y_pred, "rmse")
     return float(np.sqrt(np.mean((y_true - y_pred) ** 2)))
 
 
 def mae(y_true, y_pred) -> float:
-    """Mean absolute error: mean(|true - pred|)."""
-    y_true = np.asarray(y_true, dtype=float)
-    y_pred = np.asarray(y_pred, dtype=float)
+    """Mean absolute error: mean(|true - pred|).
+
+    Raises ValueError if the inputs have different shapes or are empty.
+    """
+    y_true, y_pred = _paired_arrays(y_true, y_pred, "mae")
     return float(np.mean(np.abs(y_true - y_pred)))
 
 
